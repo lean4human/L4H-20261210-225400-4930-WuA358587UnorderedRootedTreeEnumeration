@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At size zero the root cannot exist. At size one the vertex height is one and the internal count is zero.",
+      "clause": "counting-domain",
+      "conclusion": "The cardinality of the quotient counts the actual qualifying isomorphism classes for each size.",
+      "definitions": "A parent map with a fixed root that every vertex reaches defines a rooted tree, and the qualifying subtype imposes equality of height and internal count.",
+      "dependencies": "The construction uses Fin, function iteration, subtypes, the isomorphism quotient and Nat.card from Mathlib.",
+      "hypotheses": "The root and parent map satisfy the fixed-root and eventual-root conditions for every vertex, exactly the connected acyclic rooted-tree encoding with a root self-loop.",
+      "nonvacuity": "The finite function space supplies genuine tree representatives. The source examples at size five demonstrate a qualifying class.",
+      "quantifiers": "Every natural number n specifies the finite vertex set Fin n and a count of all qualifying rooted trees.",
+      "scope_and_credit": "The counted class comes from Gus Wiseman’s OEIS A358587 definition in the N line, with unorderedness confirmed by the Y line and examples.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton has height one and no internal vertex because the root cannot be its own genuine child.",
+      "clause": "height-and-internal-vertices",
+      "conclusion": "The qualifying subtype requires the vertex height to equal the number of vertices having a genuine child.",
+      "definitions": "The least parent-iteration count measures distance from a vertex to the root. The maximum such distance plus one measures vertex height.",
+      "dependencies": "Nat.find supplies the least witness, Finset.univ.sup the maximum, and Nat.card the cardinality of the internal-vertex subtype.",
+      "hypotheses": "Every vertex reaches the root by the Tree property, so each least iteration count exists. A child witness excludes the root self-loop.",
+      "nonvacuity": "The source lists one qualifying five-vertex tree, which has three internal vertices and vertex height three.",
+      "quantifiers": "Both statistics are defined for each rooted tree and each vertex in the finite vertex set.",
+      "scope_and_credit": "The N line gives the height and non-leaf condition. The e and t lines support the vertex-count convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty vertex set has no rooted representative. A self-isomorphism is available for each existing tree.",
+      "clause": "unordered-isomorphism",
+      "conclusion": "Quot of this relation identifies exactly root-preserving unordered-tree isomorphism classes, whose cardinality defines the sequence.",
+      "definitions": "The bijection carries the root to the other root and commutes with the parent maps, so it preserves every parent-child edge.",
+      "dependencies": "Composition and inverse of the Fin n bijections preserve the root and parent-map identities, establishing an equivalence relation.",
+      "hypotheses": "The relation is restricted to qualifying trees of the same size. No data specifying the order of children are included.",
+      "nonvacuity": "The parent-map encoding distinguishes tree shapes, and isomorphic relabelings of each shape belong to one quotient class.",
+      "quantifiers": "For each size and every pair of qualifying trees, the relation ranges over bijections of the entire vertex set.",
+      "scope_and_credit": "OEIS A358587 lists A358588 in its Y line as the ordered version, and its own example trees are unordered.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "OEIS indexing begins at one. Extending the count to zero yields the formal series constant coefficient zero.",
+      "clause": "zero-coefficient",
+      "conclusion": "The resulting empty quotient has natural-number cardinality zero, and this is the first conclusion of the proposition.",
+      "definitions": "The tree type requires a root in Fin zero, which is an empty type.",
+      "dependencies": "The zero count follows from emptiness of Fin zero and cardinality of the quotient of an empty type.",
+      "hypotheses": "The root requirement remains in force even at size zero, as specified by the rooted-tree definition.",
+      "nonvacuity": "The empty quotient is forced by the definition of roots. Positive sizes include actual rooted trees.",
+      "quantifiers": "The assertion concerns exactly size zero, which is included in the natural-number indexing of the series.",
+      "scope_and_credit": "This is the natural zero-size extension of Wiseman’s count, consistent with the zero constant term of Wu’s generating function.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The coefficient at zero vanishes. The numerator starts in degree five, consistent with the first four positive-index counts.",
+      "clause": "generating-function",
+      "conclusion": "The series equals the product of the stated numerator and the inverse of the product of the three stated denominator factors.",
+      "definitions": "PowerSeries.mk takes the sequence of integer casts. The displayed numerator has factor X to the fifth power and the quadratic X squared minus X plus one.",
+      "dependencies": "The formal-series operations and inverse come from Mathlib. The source rational expression is represented using its denominator’s constant unit.",
+      "hypotheses": "The denominator has constant coefficient one, hence its formal inverse exists over the integers and invOfUnit uses the unit one.",
+      "nonvacuity": "The count is defined from finite tree classes independently of the identity. The equality places a condition on all its coefficients.",
+      "quantifiers": "The equality concerns the entire formal power series, with one integer coefficient for every natural-number index starting at zero.",
+      "scope_and_credit": "This is the second F line in Chai Wah Wu’s conjecture block of 15 April 2024 and matches the fixed Blueprint Theorem 1.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Sizes one through four have zero qualifying trees. The first positive count is at size five.",
+      "clause": "initial-values",
+      "conclusion": "The conjunction of seven equalities matches the seven entries in order, including the one, four and fourteen at sizes five, six and seven.",
+      "definitions": "Each a value is the cardinality of the corresponding qualifying unordered rooted-tree quotient.",
+      "dependencies": "These are statements of cardinalities of finite quotients, and rely on the tree and count definitions in the target.",
+      "hypotheses": "The same height, internal-vertex and isomorphism conditions are used for every one of the seven sizes.",
+      "nonvacuity": "The examples in the e line explicitly list qualifying trees at sizes five through seven and support the positive initial values.",
+      "quantifiers": "The seven assertions fix precisely the counts at integer sizes one through seven.",
+      "scope_and_credit": "OEIS A358587 S and O lines supply the indexed initial list and the e line supplies example trees. The initial values are part of the complete count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first required index is eight, at which the five predecessor indices are seven through three. Index seven remains an initial value.",
+      "clause": "signed-recurrence",
+      "conclusion": "Coefficients at lags one through five are five, minus seven, minus one, eight and minus four, in the source order.",
+      "definitions": "Each lagged sequence term is drawn from the same count. Its cast to the integers is determined by the signed equality.",
+      "dependencies": "The inequality ensures natural subtraction agrees with ordinary positive integer indexing. Integer casts permit the negative coefficients.",
+      "hypotheses": "The only index restriction is strict greater-than-seven. All five subtractions in the natural-number indices are within range.",
+      "nonvacuity": "There are infinitely many indices greater than seven and the counts have already been defined by finite tree classes.",
+      "quantifiers": "The source ranges over integers greater than seven. These are exactly the natural numbers satisfying the strict Lean inequality seven less than n.",
+      "scope_and_credit": "This is the first F line in Wu’s conjecture block dated 15 April 2024, also covered by the fixed result declaration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero the series has zero coefficient. The recurrence starts at index eight, where all lagged indices are defined.",
+      "clause": "coefficient-domain",
+      "conclusion": "The identity and recurrence are interpreted with ordinary signed addition and subtraction, and the series identity is formal.",
+      "definitions": "Counts are natural cardinalities. PowerSeries of integers and the integer cast on the recurrence left side set the respective arithmetic domains.",
+      "dependencies": "Mathlib supplies the formal power series ring over the integers, the natural-to-integer coercions and integer operations.",
+      "hypotheses": "The denominator has constant coefficient one in the integer ring, making the specified invOfUnit meaningful without an analytic convergence assumption.",
+      "nonvacuity": "These ring choices have well-defined zero, one and negative coefficients, so the formulas express substantive arithmetic equalities.",
+      "quantifiers": "The coefficient domain applies to all natural series indices and every index satisfying the recurrence cutoff.",
+      "scope_and_credit": "The chosen formal interpretation is faithful to Wu’s ordinary generating function and its signed recurrence in the two F lines.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "eca62a0ae857719ca0fb5d3fe1866c71350f6759fb093c1b7f4bd02a76d39569",
+  "repository": "lean4human/L4H-20261210-225400-4930-WuA358587UnorderedRootedTreeEnumeration",
+  "reviewer_operation": "site-review-q1GBJEhNx2tNPxB7gzt4UPj-oCEZQ7UJEXA13IaFOmQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete original question is the two F lines of OEIS A358587 revision 14, both conjectured by Chai Wah Wu on 15 April 2024. The N, S, O, e, t and Y lines establish the tree count, height convention, unorderedness, indexed initial values and examples. The frozen README states both conjectures and their domains. The Lean proposition explicitly defines the actual finite rooted-tree quotient and conjoins the zero coefficient, rational integer formal series, seven initial values and signed recurrence for every index greater than seven. Each definition, restriction and asserted equality is anchored below to continuous frozen source and Lean text. No independent conjectures appear elsewhere in the supplied entry. The fixed Trureturing result covers the complete combined scope, with the original conjectural attribution preserved.",
+  "source_digest": "04b1e5193af2fed7e5c476259c3b576882906f138a73a8e5bd50338585b9bcc1",
+  "target_id": "proposition"
+}

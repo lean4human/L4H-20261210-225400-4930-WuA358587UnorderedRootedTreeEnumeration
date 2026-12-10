@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a(n)$ count isomorphism classes of unordered rooted trees on $n$ vertices for which the height equals the number of internal vertices.",
+      "id": "counting-domain",
+      "lean_fragment": "let Tree (n : ℕ) : Type :=\n    {data : (Fin n → Fin n) × Fin n //\n      data.1 data.2 = data.2 ∧ ∀ v : Fin n, ∃ k : ℕ, (data.1^[k]) v = data.2}\n  let height (n : ℕ) (T : Tree n) : ℕ := by\n    classical\n    exact Finset.univ.sup (fun v => Nat.find (T.property.2 v)) + 1\n  let internalCount (n : ℕ) (T : Tree n) : ℕ :=\n    Nat.card {v : Fin n // ∃ w : Fin n, w ≠ T.val.2 ∧ T.val.1 w = v}\n  let QualifyingTree (n : ℕ) : Type :=\n    {T : Tree n // height n T = internalCount n T}\n  let rootedIso (n : ℕ) (T S : QualifyingTree n) : Prop :=\n    ∃ e : Fin n ≃ Fin n, e T.val.val.2 = S.val.val.2 ∧\n      ∀ v : Fin n, e (T.val.val.1 v) = S.val.val.1 (e v)\n  let a (n : ℕ) : ℕ := Nat.card (Quot (rootedIso n))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The height is the number of vertices on a longest path from the root to a leaf. An internal vertex has at least one child.",
+      "id": "height-and-internal-vertices",
+      "lean_fragment": "let height (n : ℕ) (T : Tree n) : ℕ := by\n    classical\n    exact Finset.univ.sup (fun v => Nat.find (T.property.2 v)) + 1\n  let internalCount (n : ℕ) (T : Tree n) : ℕ :=\n    Nat.card {v : Fin n // ∃ w : Fin n, w ≠ T.val.2 ∧ T.val.1 w = v}\n  let QualifyingTree (n : ℕ) : Type :=\n    {T : Tree n // height n T = internalCount n T}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Tree isomorphisms preserve the root, and the children have no prescribed order.",
+      "id": "unordered-isomorphism",
+      "lean_fragment": "let rootedIso (n : ℕ) (T S : QualifyingTree n) : Prop :=\n    ∃ e : Fin n ≃ Fin n, e T.val.val.2 = S.val.val.2 ∧\n      ∀ v : Fin n, e (T.val.val.1 v) = S.val.val.1 (e v)\n  let a (n : ℕ) : ℕ := Nat.card (Quot (rootedIso n))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "There is no rooted tree on zero vertices, so $a(0)=0$.",
+      "id": "zero-coefficient",
+      "lean_fragment": "a 0 = 0 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that the ordinary generating function is\n\n$$\n\\sum_{n=0}^{\\infty} a(n)x^n\n= \\frac{x^5(x^2-x+1)}{(x-1)^2(x+1)(2x-1)^2}.\n$$",
+      "id": "generating-function",
+      "lean_fragment": "PowerSeries.mk (fun n => (a n : ℤ)) =\n      X ^ 5 * (X ^ 2 - X + 1) *\n        PowerSeries.invOfUnit ((X - 1) ^ 2 * (X + 1) * (2 * X - 1) ^ 2) 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The initial values are $(a(1),\\ldots,a(7))=(0,0,0,0,1,4,14)$.",
+      "id": "initial-values",
+      "lean_fragment": "(a 1 = 0 ∧ a 2 = 0 ∧ a 3 = 0 ∧ a 4 = 0 ∧ a 5 = 1 ∧ a 6 = 4 ∧ a 7 = 14)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every integer $n>7$ the counts satisfy\n\n$$\na(n)=5a(n-1)-7a(n-2)-a(n-3)+8a(n-4)-4a(n-5).\n$$",
+      "id": "signed-recurrence",
+      "lean_fragment": "(∀ n : ℕ, 7 < n →\n      (a n : ℤ) = 5 * a (n - 1) - 7 * a (n - 2) - a (n - 3) +\n        8 * a (n - 4) - 4 * a (n - 5))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Interpret the generating function in $\\mathbb{Z}[[x]]$ and the signed recurrence over $\\mathbb{Z}$.",
+      "id": "coefficient-domain",
+      "lean_fragment": "let X : PowerSeries ℤ := PowerSeries.X\n  a 0 = 0 ∧\n    PowerSeries.mk (fun n => (a n : ℤ)) =\n      X ^ 5 * (X ^ 2 - X + 1) *\n        PowerSeries.invOfUnit ((X - 1) ^ 2 * (X + 1) * (2 * X - 1) ^ 2) 1 ∧\n    (a 1 = 0 ∧ a 2 = 0 ∧ a 3 = 0 ∧ a 4 = 0 ∧ a 5 = 1 ∧ a 6 = 4 ∧ a 7 = 14) ∧\n    (∀ n : ℕ, 7 < n →\n      (a n : ℤ) = 5 * a (n - 1) - 7 * a (n - 2) - a (n - 3) +\n        8 * a (n - 4) - 4 * a (n - 5))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cbf54711ee6976411c514ecc7735b33e0ea18bb3",
+  "reading": {
+    "en": {
+      "contribution": "The proposition fixes the finite rooted-tree isomorphism classes and asks for the complete generating function, the zero and seven positive-index initial counts, and the recurrence at every index greater than seven.",
+      "credit": "Gus Wiseman created OEIS A358587 on 23 November 2022. Chai Wah Wu contributed both conjectural formulas on 15 April 2024. Trureturing subsequently established the full enumeration in Lean, recorded in Blueprint Theorem 1.1.",
+      "motivation": "Enumerating these actual unordered rooted-tree classes by size relates two structural statistics to an exact generating function and a signed recurrence. The formulas determine the counts at every size.",
+      "statement": "Let $a(n)$ count isomorphism classes of unordered rooted trees on $n$ vertices for which the height equals the number of internal vertices. The height is the number of vertices on a longest path from the root to a leaf. An internal vertex has at least one child.\n\nProve that the ordinary generating function is\n\n$$\n\\sum_{n=0}^{\\infty} a(n)x^n\n= \\frac{x^5(x^2-x+1)}{(x-1)^2(x+1)(2x-1)^2}.\n$$\n\nThe initial values are $(a(1),\\ldots,a(7))=(0,0,0,0,1,4,14)$. Prove that for every integer $n>7$ the counts satisfy\n\n$$\na(n)=5a(n-1)-7a(n-2)-a(n-3)+8a(n-4)-4a(n-5).\n$$",
+      "title": "Wu’s generating function and recurrence for unordered rooted trees"
+    },
+    "zh": {
+      "contribution": "冻结命题明确了有限有根树同构类的计数，要求证明完整的普通生成函数、零项与首七个正索引处的初值，以及对每个大于七的索引成立的递推式。",
+      "credit": "Gus Wiseman 于二零二二年十一月二十三日创建 OEIS A358587。Chai Wah Wu 于二零二四年四月十五日提出两条猜想公式。Trureturing 随后在 Lean 中证明完整的计数命题，见 Blueprint 定理 1.1。",
+      "motivation": "按顶点数枚举实际的无序有根树同构类，可以把树高与内部顶点数这两个结构统计量的相等条件联系到精确的生成函数和带符号递推式，确定每个规模的计数。",
+      "statement": "令 $a(n)$ 为满足下列条件的含 $n$ 个顶点的无序有根树的同构类数：树高等于内部顶点数。树高按从根到叶的最长路径上的顶点数计算。内部顶点是至少有一个子顶点的顶点。\n\n证明其普通生成函数为\n\n$$\n\\sum_{n=0}^{\\infty} a(n)x^n\n= \\frac{x^5(x^2-x+1)}{(x-1)^2(x+1)(2x-1)^2}.\n$$\n\n初值为 $(a(1),\\ldots,a(7))=(0,0,0,0,1,4,14)$。证明对每个大于 $7$ 的整数 $n$，计数满足\n\n$$\na(n)=5a(n-1)-7a(n-2)-a(n-3)+8a(n-4)-4a(n-5).\n$$",
+      "title": "Chai Wah Wu 关于无序有根树的生成函数与递推猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-225400-4930-WuA358587UnorderedRootedTreeEnumeration",
+  "review_scope": {
+    "boundary_cases": "Size zero has no possible root. The indexed values at sizes one through seven agree with the source offset and examples. The recurrence is required from size eight onward.",
+    "correspondence": {
+      "conclusion": "The combined proposition proves the zero coefficient, Wu’s exact rational formal series, all seven indexed initial values, and his signed recurrence at every required index.",
+      "correspondence": "The source definition, example list and ordered-version cross-reference fix the unordered count. Every numerator and denominator factor, exponent, recurrence lag and coefficient matches the frozen target and both published languages.",
+      "definitions": "The target models finite rooted trees as parent maps on Fin n with a fixed reachable root. It measures vertex height by the maximum least distance plus one and internal vertices by genuine child witnesses, then takes the quotient under root-preserving parent-map isomorphisms.",
+      "hypotheses": "The count includes exactly trees whose vertex height equals their internal-vertex count. Children have no order. The series is formal over the integers, and the recurrence applies at all indices strictly greater than seven.",
+      "reviewer": "site-review-q1GBJEhNx2tNPxB7gzt4UPj-oCEZQ7UJEXA13IaFOmQ",
+      "scope": "Both externally attributed conjectures are registered together for the same sequence. The fixed Blueprint Theorem 1.1 resolves both and includes the initial values. The related ordered sequence A358588 has distinct isomorphism classes.",
+      "source_statement": "OEIS A358587 revision 14 contains two conjectural formulas explicitly attributed to Chai Wah Wu on 15 April 2024, alongside Wiseman’s original counting definition and indexed sequence values."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines the tree model and count locally. The separately prepared proof uses the fixed Trureturing declaration and a cardinality-preserving correspondence between its qualifying classes and the frozen quotient. Pinned elaboration and proof validation are assigned to the service and topic CI.",
+    "domains": "Natural numbers index finite vertex sets and the quotient count. Integers are used for signed coefficient arithmetic and the formal series. Every source integer index above seven is a natural number.",
+    "nonvacuity": "The parent-map tree classes are independently defined for every index, and the source supplies positive counts at sizes five through seven. The denominator is invertible as a formal series because its constant coefficient is one.",
+    "preparer": "site-publication-cbf54711ee6976411c514ecc7735b33e0ea18bb3",
+    "reviewer": "site-review-q1GBJEhNx2tNPxB7gzt4UPj-oCEZQ7UJEXA13IaFOmQ",
+    "source_sha256": "04b1e5193af2fed7e5c476259c3b576882906f138a73a8e5bd50338585b9bcc1",
+    "target_digest": "c7b5bcc6d35f041f65b648840b79557492d78cf7cc8c642199103b68b9e70703"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Chai Wah Wu"
+    ],
+    "locator": "A358587, revision 14, both %F lines in the conjecture block dated 15 April 2024",
+    "path": "README.md",
+    "prior_credit": "Gus Wiseman created A358587 in 2022. Chai Wah Wu proposed both formulas in 2024. Trureturing subsequently proved the formulas and the initial values in Lean.",
+    "revision": "cbf54711ee6976411c514ecc7735b33e0ea18bb3",
+    "sha256": "04b1e5193af2fed7e5c476259c3b576882906f138a73a8e5bd50338585b9bcc1"
+  },
+  "source_digest": "04b1e5193af2fed7e5c476259c3b576882906f138a73a8e5bd50338585b9bcc1",
+  "sources": {
+    "README.md": {
+      "sha256": "04b1e5193af2fed7e5c476259c3b576882906f138a73a8e5bd50338585b9bcc1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let Tree (n : ℕ) : Type :=\n    {data : (Fin n → Fin n) × Fin n //\n      data.1 data.2 = data.2 ∧ ∀ v : Fin n, ∃ k : ℕ, (data.1^[k]) v = data.2}\n  let height (n : ℕ) (T : Tree n) : ℕ := by\n    classical\n    exact Finset.univ.sup (fun v => Nat.find (T.property.2 v)) + 1\n  let internalCount (n : ℕ) (T : Tree n) : ℕ :=\n    Nat.card {v : Fin n // ∃ w : Fin n, w ≠ T.val.2 ∧ T.val.1 w = v}\n  let QualifyingTree (n : ℕ) : Type :=\n    {T : Tree n // height n T = internalCount n T}\n  let rootedIso (n : ℕ) (T S : QualifyingTree n) : Prop :=\n    ∃ e : Fin n ≃ Fin n, e T.val.val.2 = S.val.val.2 ∧\n      ∀ v : Fin n, e (T.val.val.1 v) = S.val.val.1 (e v)\n  let a (n : ℕ) : ℕ := Nat.card (Quot (rootedIso n))\n  let X : PowerSeries ℤ := PowerSeries.X\n  a 0 = 0 ∧\n    PowerSeries.mk (fun n => (a n : ℤ)) =\n      X ^ 5 * (X ^ 2 - X + 1) *\n        PowerSeries.invOfUnit ((X - 1) ^ 2 * (X + 1) * (2 * X - 1) ^ 2) 1 ∧\n    (a 1 = 0 ∧ a 2 = 0 ∧ a 3 = 0 ∧ a 4 = 0 ∧ a 5 = 1 ∧ a 6 = 4 ∧ a 7 = 14) ∧\n    (∀ n : ℕ, 7 < n →\n      (a n : ℤ) = 5 * a (n - 1) - 7 * a (n - 2) - a (n - 3) +\n        8 * a (n - 4) - 4 * a (n - 5))\n",
+    "state": "preparing",
+    "target_digest": "c7b5bcc6d35f041f65b648840b79557492d78cf7cc8c642199103b68b9e70703"
+  },
+  "target_id": "proposition"
+}
