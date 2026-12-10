@@ -24,6 +24,30 @@
           "value": "这些公式按顶点数枚举满足树高等于内部顶点数的无序有根树同构类，并给出精确递推式。"
         }
       },
+      "review": {
+        "boundary_cases": "Size zero has no possible root. The indexed values at sizes one through seven agree with the source offset and examples. The recurrence is required from size eight onward.",
+        "correspondence": {
+          "conclusion": "The combined proposition proves the zero coefficient, Wu’s exact rational formal series, all seven indexed initial values, and his signed recurrence at every required index.",
+          "correspondence": "The source definition, example list and ordered-version cross-reference fix the unordered count. Every numerator and denominator factor, exponent, recurrence lag and coefficient matches the frozen target and both published languages.",
+          "definitions": "The target models finite rooted trees as parent maps on Fin n with a fixed reachable root. It measures vertex height by the maximum least distance plus one and internal vertices by genuine child witnesses, then takes the quotient under root-preserving parent-map isomorphisms.",
+          "hypotheses": "The count includes exactly trees whose vertex height equals their internal-vertex count. Children have no order. The series is formal over the integers, and the recurrence applies at all indices strictly greater than seven.",
+          "reviewer": "site-review-q1GBJEhNx2tNPxB7gzt4UPj-oCEZQ7UJEXA13IaFOmQ",
+          "scope": "Both externally attributed conjectures are registered together for the same sequence. The fixed Blueprint Theorem 1.1 resolves both and includes the initial values. The related ordered sequence A358588 has distinct isomorphism classes.",
+          "source_statement": "OEIS A358587 revision 14 contains two conjectural formulas explicitly attributed to Chai Wah Wu on 15 April 2024, alongside Wiseman’s original counting definition and indexed sequence values."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines the tree model and count locally. The separately prepared proof uses the fixed Trureturing declaration and a cardinality-preserving correspondence between its qualifying classes and the frozen quotient. Pinned elaboration and proof validation are assigned to the service and topic CI.",
+        "domains": "Natural numbers index finite vertex sets and the quotient count. Integers are used for signed coefficient arithmetic and the formal series. Every source integer index above seven is a natural number.",
+        "evidence": {
+          "audit_sha256": "b52ba91fdaca46ee6188561202f6d9f60792d4d69f99883a90d1fa69c320153d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "eca62a0ae857719ca0fb5d3fe1866c71350f6759fb093c1b7f4bd02a76d39569"
+        },
+        "nonvacuity": "The parent-map tree classes are independently defined for every index, and the source supplies positive counts at sizes five through seven. The denominator is invertible as a formal series because its constant coefficient is one.",
+        "preparer": "site-publication-cbf54711ee6976411c514ecc7735b33e0ea18bb3",
+        "reviewer": "site-review-q1GBJEhNx2tNPxB7gzt4UPj-oCEZQ7UJEXA13IaFOmQ",
+        "source_sha256": "04b1e5193af2fed7e5c476259c3b576882906f138a73a8e5bd50338585b9bcc1",
+        "target_digest": "c7b5bcc6d35f041f65b648840b79557492d78cf7cc8c642199103b68b9e70703"
+      },
       "source": {
         "authors": [
           "Chai Wah Wu"
@@ -34,7 +58,7 @@
         "revision": "cbf54711ee6976411c514ecc7735b33e0ea18bb3",
         "sha256": "04b1e5193af2fed7e5c476259c3b576882906f138a73a8e5bd50338585b9bcc1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c7b5bcc6d35f041f65b648840b79557492d78cf7cc8c642199103b68b9e70703"
     }
   }
