@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-225400-4930-WuA358587UnorderedRootedTreeEnumeration",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a(n)$ count isomorphism classes of unordered rooted trees on $n$ vertices for which the height equals the number of internal vertices. The height is the number of vertices on a longest path from the root to a leaf. An internal vertex has at least one child.\n\nProve that the ordinary generating function is\n\n$$\n\\sum_{n=0}^{\\infty} a(n)x^n\n= \\frac{x^5(x^2-x+1)}{(x-1)^2(x+1)(2x-1)^2}.\n$$\n\nThe initial values are $(a(1),\\ldots,a(7))=(0,0,0,0,1,4,14)$. Prove that for every integer $n>7$ the counts satisfy\n\n$$\na(n)=5a(n-1)-7a(n-2)-a(n-3)+8a(n-4)-4a(n-5).\n$$",
+          "title": "Wu’s generating function and recurrence for unordered rooted trees",
+          "value": "The formulas enumerate all qualifying unordered rooted-tree isomorphism classes by size and give an exact recurrence for their counts."
+        },
+        "zh": {
+          "statement": "令 $a(n)$ 为满足下列条件的含 $n$ 个顶点的无序有根树的同构类数：树高等于内部顶点数。树高按从根到叶的最长路径上的顶点数计算。内部顶点是至少有一个子顶点的顶点。\n\n证明其普通生成函数为\n\n$$\n\\sum_{n=0}^{\\infty} a(n)x^n\n= \\frac{x^5(x^2-x+1)}{(x-1)^2(x+1)(2x-1)^2}.\n$$\n\n初值为 $(a(1),\\ldots,a(7))=(0,0,0,0,1,4,14)$。证明对每个大于 $7$ 的整数 $n$，计数满足\n\n$$\na(n)=5a(n-1)-7a(n-2)-a(n-3)+8a(n-4)-4a(n-5).\n$$",
+          "title": "Chai Wah Wu 关于无序有根树的生成函数与递推猜想",
+          "value": "这些公式按顶点数枚举满足树高等于内部顶点数的无序有根树同构类，并给出精确递推式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Chai Wah Wu"
+        ],
+        "locator": "A358587, revision 14, both %F lines in the conjecture block dated 15 April 2024",
+        "path": "README.md",
+        "prior_credit": "Gus Wiseman created A358587 in 2022. Chai Wah Wu proposed both formulas in 2024. Trureturing subsequently proved the formulas and the initial values in Lean.",
+        "revision": "cbf54711ee6976411c514ecc7735b33e0ea18bb3",
+        "sha256": "04b1e5193af2fed7e5c476259c3b576882906f138a73a8e5bd50338585b9bcc1"
+      },
+      "state": "preparing",
+      "target_digest": "c7b5bcc6d35f041f65b648840b79557492d78cf7cc8c642199103b68b9e70703"
+    }
+  }
 }
